@@ -53,6 +53,10 @@ Model: replica of `train_baseline.py` trained on the reference data (`b3_analysi
 - **Quality:** no measurable change.
 - **Behaviour:** the model raises fewer alerts. Spread has its largest weight (standardized coefficient −1.40, negative), so a wider spread lowers the score.
 
+Where the score changes come from (see `results/b3/b3_spread_and_scores.png`):
+- **Typical rows** ($0.01 → $0.04): the score falls by only about 0.013. That is still enough to push the 24 borderline alerts (reference score 0.50–0.535) just below the 0.5 threshold.
+- **13 rows (2%)** whose spread was already wide ($0.6–$1.75 → $2.4–$7.0) are pushed above the reference maximum, and their score collapses to about 0. None of these 13 had been alerts.
+
 ## 5. Response (operational, not code)
 1. **Do not retrain now.** There is no evidence of lower quality. If the ×4 is a pipeline bug, retraining would build the bug into the model.
 2. **Investigate and escalate the source.** Ask the data owner, and compare raw `best_bid`/`best_ask` in `ticks.raw` against the feature output.
@@ -74,7 +78,11 @@ Model: replica of `train_baseline.py` trained on the reference data (`b3_analysi
 
 ## Reproduce
 ```bash
-python monitoring/drift_report.py --reference data/challenges/b3_reference_features.csv --current data/challenges/b3_current_features.csv
+python monitoring/drift_report.py --reference data/challenges/b3_reference_features.csv --current data/challenges/b3_current_features.csv --out results/b3/drift_report.html
 python monitoring/b3_analysis.py --model none
 ```
-Evidence: `reports/drift_report.html`, `results/b3/b3_analysis_output.txt`, `results/b3/b3_drift_stats.csv`, `results/b3/b3_scores.csv`, `results/b3/b3_spread_and_scores.png`.
+Evidence (all in `results/b3/`):
+- `drift_report.html`: Evidently report, reference vs. current
+- `evidently_summary.txt`: text summary of the Evidently result (1 of 4 drifted, per-feature K-S p-values)
+- `b3_analysis_output.txt`, `b3_drift_stats.csv`, `b3_scores.csv`: team analysis output
+- `b3_spread_and_scores.png`: figure
