@@ -11,7 +11,6 @@ import them directly and guarantee replay == live processing.
 import argparse
 import json
 import os
-import time
 from collections import deque
 from datetime import datetime, timedelta, timezone
 
@@ -102,21 +101,9 @@ class TradeIntensityWindow:
 
 
 def run_featurizer(broker, topic_in, topic_out, max_messages=None,
-                    parquet_path="data/processed/features.parquet", flush_every=25,
-                    parquet_mode="parts", parts_dir="data/processed/features_parts",
-                    timing_log=None):
+                    parquet_path="data/processed/features.parquet", flush_every=25):
     """Live mode: consume ticks.raw, produce ticks.features, and periodically
-    persist the same rows to Parquet (used by training + drift report).
-
-    [B1] parquet_mode:
-      rewrite -> ORIGINAL starter-kit behaviour: every flush reads the whole
-                 features.parquet, concatenates, and rewrites it (cost grows
-                 with file size).
-      parts   -> append-only: every flush writes only the new rows to a new
-                 part file in parts_dir (cost independent of history).
-      off     -> DIAGNOSTIC ONLY: no persistence, to isolate Kafka/compute cost.
-    timing_log: optional CSV path; one row per flush with throughput and flush
-                time, so the bottleneck can be localized with evidence."""
+    append the same rows to a Parquet file (used by training + drift report)."""
     from quixstreams import Application
 
     app = Application(
@@ -130,19 +117,6 @@ def run_featurizer(broker, topic_in, topic_out, max_messages=None,
     processed = 0
     buffer = []
     os.makedirs(os.path.dirname(parquet_path), exist_ok=True)
-    if parquet_mode == "parts":
-        os.makedirs(parts_dir, exist_ok=True)
-    run_id = time.strftime("%Y%m%dT%H%M%S")
-    part_seq = 0
-    raw_seen = 0
-    t_start = time.perf_counter()
-    t_last, raw_last, rows_last = t_start, 0, 0
-    tlog = None
-    if timing_log:
-        os.makedirs(os.path.dirname(timing_log) or ".", exist_ok=True)
-        tlog = open(timing_log, "w")
-        tlog.write("wall_time,elapsed_s,raw_msgs,feature_rows,interval_raw_per_s,flush_ms,file_rows_after_flush,mode\n")
-    print(f"[featurizer] parquet_mode={parquet_mode} flush_every={flush_every}")
 
     with app.get_consumer() as consumer:
         consumer.subscribe([topic_in])
@@ -154,7 +128,6 @@ def run_featurizer(broker, topic_in, topic_out, max_messages=None,
             if msg.error() is not None:
                 print(f"[featurizer] consumer error: {msg.error()}")
                 continue
-            raw_seen += 1
 
             tick = parse_ticker_message(msg.value())
             if tick is None or not tick.get("timestamp"):
@@ -174,23 +147,8 @@ def run_featurizer(broker, topic_in, topic_out, max_messages=None,
             processed += 1
 
             if len(buffer) >= flush_every:
-                t0 = time.perf_counter()
-                file_rows = None
-                if parquet_mode == "rewrite":
-                    file_rows = _append_parquet(buffer, parquet_path)
-                elif parquet_mode == "parts":
-                    _write_part(buffer, parts_dir, run_id, part_seq)
-                    part_seq += 1
-                flush_ms = (time.perf_counter() - t0) * 1000
-                now = time.perf_counter()
-                rate = (raw_seen - raw_last) / (now - t_last) if now > t_last else 0.0
-                print(f"[featurizer] produced {processed} feature rows (flushed {len(buffer)}, "
-                      f"{flush_ms:.1f} ms, {rate:.0f} raw msg/s since last flush)")
-                if tlog:
-                    tlog.write(f"{time.time():.3f},{now - t_start:.3f},{raw_seen},{processed},{rate:.1f},"
-                               f"{flush_ms:.2f},{file_rows if file_rows is not None else ''},{parquet_mode}\n")
-                    tlog.flush()
-                t_last, raw_last = now, raw_seen
+                _append_parquet(buffer, parquet_path)
+                print(f"[featurizer] produced {processed} feature rows (flushed {len(buffer)} to parquet)")
                 buffer = []
 
             # get_consumer() does not automatically store consumed offsets.
@@ -199,10 +157,8 @@ def run_featurizer(broker, topic_in, topic_out, max_messages=None,
             consumer.store_offsets(msg)
 
             if max_messages and processed >= max_messages:
-                if buffer and parquet_mode == "rewrite":
+                if buffer:
                     _append_parquet(buffer, parquet_path)
-                elif buffer and parquet_mode == "parts":
-                    _write_part(buffer, parts_dir, run_id, part_seq)
                 print(f"[featurizer] reached max_messages={max_messages}, exiting")
                 break
 
@@ -213,14 +169,6 @@ def _append_parquet(rows, path):
         existing = pd.read_parquet(path)
         new_df = pd.concat([existing, new_df], ignore_index=True)
     new_df.to_parquet(path, engine="pyarrow", index=False)
-    return len(new_df)
-
-
-def _write_part(rows, parts_dir, run_id, seq):
-    """[B1] Append-only persistence: write only the new rows. Zero-padded names
-    keep lexical order == write order. Read back with pd.read_parquet(parts_dir)."""
-    path = os.path.join(parts_dir, f"part-{run_id}-{seq:07d}.parquet")
-    pd.DataFrame(rows).to_parquet(path, engine="pyarrow", index=False)
 
 
 if __name__ == "__main__":
@@ -230,14 +178,9 @@ if __name__ == "__main__":
     parser.add_argument("--topic_out", default="ticks.features")
     parser.add_argument("--max_messages", type=int, default=None,
                          help="Optional: exit after N messages (handy for smoke tests / grading)")
-    parser.add_argument("--parquet_mode", choices=["rewrite", "parts", "off"], default="parts",
-                         help="[B1] rewrite = original starter-kit behaviour; parts = append-only fix; off = diagnostic")
-    parser.add_argument("--flush_every", type=int, default=25)
-    parser.add_argument("--parquet_path", default="data/processed/features.parquet")
-    parser.add_argument("--parts_dir", default="data/processed/features_parts")
-    parser.add_argument("--timing_log", default=None, help="[B1] CSV of per-flush throughput/flush time")
+    # B1 code adjust:
+    # args = parser.parse_args()
+    # run_featurizer(args.broker, args.topic_in, args.topic_out, args.max_messages)
+    parser.add_argument("--flush_every", type=int, default=25, help="Number of feature rows buffered before writing Parquet")
     args = parser.parse_args()
-    run_featurizer(args.broker, args.topic_in, args.topic_out, args.max_messages,
-                   parquet_path=args.parquet_path, flush_every=args.flush_every,
-                   parquet_mode=args.parquet_mode, parts_dir=args.parts_dir,
-                   timing_log=args.timing_log)
+    run_featurizer(args.broker, args.topic_in, args.topic_out, args.max_messages, flush_every=args.flush_every)
