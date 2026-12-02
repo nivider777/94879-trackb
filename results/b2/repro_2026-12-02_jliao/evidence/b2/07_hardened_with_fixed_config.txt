@@ -1,0 +1,25 @@
+healthy FailingStreak=0
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 13:17:38 GMT
+Content-Type: application/json
+Content-Length: 36
+Connection: close
+
+{"model_loaded":true,"status":"ok"}
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 13:17:48 GMT
+Content-Type: application/json
+Content-Length: 98
+Connection: close
+
+{"canary_score":2.11493161557814e-05,"model_path":"/app/models/artifacts/model.pkl","ready":true}
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 13:17:59 GMT
+Content-Type: application/json
+Content-Length: 46
+Connection: close
+
+{"score":6.514147292084231e-09,"spike":false}

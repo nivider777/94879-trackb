@@ -1,0 +1,20 @@
+NAME      IMAGE                           COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+broker    apache/kafka:latest             "/__cacert_entrypoinΓÇª"   broker    2 hours ago     Up 2 hours (healthy)     0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+mlflow    ghcr.io/mlflow/mlflow:v2.14.1   "mlflow server --hosΓÇª"   mlflow    2 hours ago     Up 2 hours (healthy)     0.0.0.0:5001->5000/tcp, [::]:5001->5000/tcp
+scorer    docker-scorer                   "python scoring/scorΓÇª"   scorer    5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 12:19:20 GMT
+Content-Type: application/json
+Content-Length: 37
+Connection: close
+
+{"model_loaded":false,"status":"ok"}
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 12:19:37 GMT
+Content-Type: application/json
+Content-Length: 29
+Connection: close
+
+{"error":"model not loaded"}

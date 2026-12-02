@@ -1,0 +1,17 @@
+/app/models/artifacts/model.pkl
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 12:51:48 GMT
+Content-Type: application/json
+Content-Length: 36
+Connection: close
+
+{"model_loaded":true,"status":"ok"}
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 12:51:55 GMT
+Content-Type: application/json
+Content-Length: 46
+Connection: close
+
+{"score":6.514147292084231e-09,"spike":false}

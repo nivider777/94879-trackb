@@ -1,0 +1,8 @@
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 12:47:29 GMT
+Content-Type: application/json
+Content-Length: 29
+Connection: close
+
+{"error":"model not loaded"}

@@ -1,0 +1,80 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.scorer
+#2 transferring dockerfile: 313B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 8.37kB done
+#6 DONE 0.0s
+
+#7 [2/7] WORKDIR /app
+#7 CACHED
+
+#8 [3/7] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/7] COPY scoring ./scoring
+#10 DONE 0.0s
+
+#11 [6/7] COPY features ./features
+#11 DONE 0.0s
+
+#12 [7/7] RUN useradd -m appuser
+#12 DONE 0.5s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:158379527498f166ac1f4c05b3248939186af1a6287575d572a6d3a5a80c5457 0.0s done
+#13 exporting config sha256:498de84101882cf741d364b9436bc7929e4249064f3f6c3d14a9f950d73c8700 0.0s done
+#13 exporting attestation manifest sha256:84e3e9852e010ba351b8762765d59e4c0002f36dba8fb0a244a90006b589417d 0.0s done
+#13 exporting manifest list sha256:26289a86546893b2cd848a3dec6fa9e29919f570df8e93a990fbe2dbe8bb20ac 0.0s done
+#13 naming to docker.io/library/docker-scorer:latest done
+#13 unpacking to docker.io/library/docker-scorer:latest 0.1s done
+#13 DONE 0.3s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+starting FailingStreak=1
+unhealthy FailingStreak=6
+unhealthy FailingStreak=14
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 13:14:00 GMT
+Content-Type: application/json
+Content-Length: 37
+Connection: close
+
+{"model_loaded":false,"status":"ok"}
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 13:14:08 GMT
+Content-Type: application/json
+Content-Length: 92
+Connection: close
+
+{"ready":false,"reason":"model not loaded from /app/models/artifacts/model-b2-missing.pkl"}
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: Werkzeug/3.1.9 Python/3.11.18
+Date: Wed, 02 Dec 2026 13:14:23 GMT
+Content-Type: application/json
+Content-Length: 29
+Connection: close
+
+{"error":"model not loaded"}

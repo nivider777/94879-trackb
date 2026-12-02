@@ -1,0 +1,54 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.scorer
+#2 transferring dockerfile: 313B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 179B done
+#6 DONE 0.0s
+
+#7 [2/7] WORKDIR /app
+#7 CACHED
+
+#8 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/7] COPY scoring ./scoring
+#9 CACHED
+
+#10 [6/7] COPY features ./features
+#10 CACHED
+
+#11 [3/7] COPY requirements.txt .
+#11 CACHED
+
+#12 [7/7] RUN useradd -m appuser
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:8f6b494cdfed9aaf1d07b236b080ba29f0ed3aff4c35cdf0565a116d127cdab2 done
+#13 exporting config sha256:0b5f431fb22ef4066f85eb8d2f156816bcf600fc1d1665904cba93f068d59487 done
+#13 exporting attestation manifest sha256:d87af1e1132acf62d9c7093cc3f516e4164d17952c7dcf658c77c8a2cdb41218 0.0s done
+#13 exporting manifest list sha256:10edc05596117835420427b99be6c3de4287eba4fee2c6733daaa237f92631c3
+#13 exporting manifest list sha256:10edc05596117835420427b99be6c3de4287eba4fee2c6733daaa237f92631c3 0.0s done
+#13 naming to docker.io/library/docker-scorer:latest done
+#13 unpacking to docker.io/library/docker-scorer:latest done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s

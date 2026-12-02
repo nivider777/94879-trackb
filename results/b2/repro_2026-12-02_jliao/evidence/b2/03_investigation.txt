@@ -1,0 +1,145 @@
+scorer  | [score_service] WARNING: no model found at /app/models/artifacts/model-b2-missing.pkl. Run models/train_baseline.py first. Starting anyway (health check will report model_loaded=false).
+scorer  |  * Serving Flask app 'score_service'
+scorer  |  * Debug mode: off
+scorer  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+scorer  |  * Running on all addresses (0.0.0.0)
+scorer  |  * Running on http://127.0.0.1:8000
+scorer  |  * Running on http://172.18.0.4:8000
+scorer  | [33mPress CTRL+C to quit[0m
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:14:00] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:14:10] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:14:21] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:14:31] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:14:41] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:14:51] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:15:01] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:15:11] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:15:21] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:15:31] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:15:41] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:15:51] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:16:01] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:16:11] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:16:21] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:16:31] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:16:41] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:16:51] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:17:02] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:17:12] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:17:22] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:17:32] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:17:42] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:17:52] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:18:02] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:18:12] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:18:22] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:18:32] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:18:42] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:18:52] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:19:02] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:19:12] "GET /health HTTP/1.1" 200 -
+scorer  | 172.18.0.1 - - [02/Dec/2026 12:19:20] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:19:22] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:19:33] "GET /health HTTP/1.1" 200 -
+scorer  | 172.18.0.1 - - [02/Dec/2026 12:19:37] "[35m[1mPOST /score HTTP/1.1[0m" 503 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:19:43] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:19:53] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:20:03] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:20:13] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:20:23] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:20:33] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:20:43] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:20:53] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:21:03] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:21:13] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:21:23] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:21:33] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:21:43] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:21:53] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:22:04] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:22:14] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:22:24] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:22:34] "GET /health HTTP/1.1" 200 -
+scorer  | 127.0.0.1 - - [02/Dec/2026 12:22:44] "GET /health HTTP/1.1" 200 -
+name: docker
+services:
+  broker:
+    container_name: broker
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_BROKER_ID: "1"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@broker:29093
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://broker:29092,CONTROLLER://broker:29093,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_NODE_ID: "1"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+    hostname: broker
+    image: apache/kafka:latest
+    networks:
+      default: null
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092
+      timeout: 5s
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    ports:
+      - mode: ingress
+        target: 9092
+        published: "9092"
+        protocol: tcp
+  scorer:
+    container_name: scorer
+    environment:
+      MODEL_PATH: /app/models/artifacts/model-b2-missing.pkl
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: C:\Master Programs - CMU\AIM_2026\94879-trackb-b2-practice\models\artifacts
+        target: /app/models/artifacts
+        read_only: true
+        bind: {}
+    build:
+      context: C:\Master Programs - CMU\AIM_2026\94879-trackb-b2-practice
+      dockerfile: docker/Dockerfile.scorer
+    depends_on:
+      broker:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      timeout: 5s
+      interval: 10s
+      retries: 5
+      start_period: 10s
+    ports:
+      - mode: ingress
+        target: 8000
+        published: "8000"
+        protocol: tcp
+networks:
+  default:
+    name: docker_default
+/app/models/artifacts/model-b2-missing.pkl
+total 4
+-rwxrwxrwx 1 root root 1343 Dec  2 11:53 model.pkl
+["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+2026-12-02 12:38:50.625146043 +0000 UTC exit=0
+2026-12-02 12:39:00.68508651 +0000 UTC exit=0
+2026-12-02 12:39:10.751733907 +0000 UTC exit=0
+2026-12-02 12:39:20.814030557 +0000 UTC exit=0
+2026-12-02 12:39:30.884612976 +0000 UTC exit=0
+
