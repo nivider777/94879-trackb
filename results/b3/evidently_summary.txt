@@ -1,0 +1,11 @@
+[drift_report] reference rows=653, current rows=653
+[drift_report] reference=data/challenges/b3_reference_features.csv
+[drift_report] current=data/challenges/b3_current_features.csv
+[drift_report] saved report to results/b3/drift_report.html
+
+Evidently DataDriftPreset (same settings as monitoring/drift_report.py):
+  drifted columns: 1 of 4 (share=0.25)
+  midprice_returns       K-S p-value=1  -> no drift
+  spread_normalized      K-S p-value=0  -> DRIFT
+  order_book_imbalance   K-S p-value=1  -> no drift
+  trade_intensity        K-S p-value=1  -> no drift
